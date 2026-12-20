@@ -8,6 +8,8 @@ repo_name = "chariot-build/chariot"
 
 copyright = "Copyright &copy; 2026 The Chariot Project"
 
+extra_css = ["stylesheets/extra.css"]
+
 nav = [
     { "Introduction" = "index.md" },
     { "Installation" = "installation.md" },

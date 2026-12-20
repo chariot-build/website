@@ -1,0 +1,12 @@
+/* Keep shell prompts (`$ `) out of copied commands. */
+
+/* Selecting a command by hand skips the prompt. */
+.highlight .gp {
+    user-select: none;
+}
+
+/* The copy button copies the code's rendered text while `data-md-copying` is set, so hiding the
+   prompt for that moment leaves it out of the clipboard. */
+.highlight code[data-md-copying] .gp {
+    display: none;
+}
