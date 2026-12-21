@@ -40,6 +40,7 @@ nav = [
 ]
 
 [project.theme]
+custom_dir = "custom"
 language = "en"
 features = [
     "header.autohide",
@@ -77,3 +78,8 @@ media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
+
+[project.extra.analytics]
+provider = "umami"
+property = "ec8d9269-ea09-4e7f-989d-46959c7e4137"
+src = "https://analytics.thenest.dev/script.js"
