@@ -26,20 +26,21 @@ output of commands like `chariot lookup`.
 
 ## Declarations
 
-| Function                        | Description                                                                      |
-| ------------------------------- | -------------------------------------------------------------------------------- |
-| `Source { ... }`                | Declare a source. See [Sources](sources.md).                                     |
-| `Archive(url, checksum, kind?)` | Source base for an archive. See [Sources](sources.md#archiveurl-checksum-kind).  |
-| `Git(url, revision)`            | Source base for a git repository. See [Sources](sources.md#giturl-revision).     |
-| `Local(path)`                   | Source base for a directory in the project. See [Sources](sources.md#localpath). |
-| `Package { ... }`               | Declare a target package. See [Packages](packages.md).                           |
-| `Tool { ... }`                  | Declare a host tool. See [Packages](packages.md).                                |
+| Function                 | Description                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| `Source { ... }`         | Declare a source. See [Sources](sources.md).                                     |
+| `Archive(url, checksum)` | Source base for an archive. See [Sources](sources.md#archiveurl-checksum).       |
+| `Git(url, revision)`     | Source base for a git repository. See [Sources](sources.md#giturl-revision).     |
+| `Local(path)`            | Source base for a directory in the project. See [Sources](sources.md#localpath). |
+| `Package { ... }`        | Declare a target package. See [Packages](packages.md).                           |
+| `Tool { ... }`           | Declare a host tool. See [Packages](packages.md).                                |
 
 ## The `chariot` table
 
 | Member                     | Description                                                                                                               |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `chariot.target_arch`      | The architecture passed via `--arch`.                                                                                     |
+| `chariot.host_arch`        | The architecture Chariot runs on, such as `x86_64`. [Tools](packages.md) are built for it.                                |
 | `chariot.target_prefix`    | The effective [`target_prefix`](project-config.md#keys).                                                                  |
 | `chariot.options`          | Table of user options passed via `-o KEY=VALUE`, as strings.                                                              |
 | `chariot.read_file(path)`  | Read a file from the project root and return its contents as a string.                                                    |

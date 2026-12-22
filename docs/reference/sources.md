@@ -24,14 +24,14 @@ local coreutils_source = Source {
 
 `Source` returns a reference used by packages. Source names must be unique across the project.
 
-| Field          | Type                    | Required | Description                                                                                                        |
-| -------------- | ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------ |
-| `name`         | string                  | yes      | Unique name. Also the name it appears under in `SOURCES_DIR`.                                                      |
-| `base`         | source base             | yes      | Where to get the code: [`Archive`](#archiveurl-checksum-kind), [`Git`](#giturl-revision) or [`Local`](#localpath). |
-| `patches`      | array of strings, paths | no       | Patch files, relative to the project root, applied in order. See [Patches](#patches).                              |
-| `prepare`      | script                  | no       | A [script](scripts.md) run once on the patched tree. See [`prepare`](#prepare).                                    |
-| `dependencies` | array                   | no       | Dependencies available to the `prepare` script. Same forms as a [package's](packages.md#dependencies).             |
-| `env`          | map of string to string | no       | Environment variables for the `prepare` script.                                                                    |
+| Field          | Type                    | Required | Description                                                                                                   |
+| -------------- | ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `name`         | string                  | yes      | Unique name. Also the name it appears under in `SOURCES_DIR`.                                                 |
+| `base`         | source base             | yes      | Where to get the code: [`Archive`](#archiveurl-checksum), [`Git`](#giturl-revision) or [`Local`](#localpath). |
+| `patches`      | array of strings, paths | no       | Patch files, relative to the project root, applied in order. See [Patches](#patches).                         |
+| `prepare`      | script                  | no       | A [script](scripts.md) run once on the patched tree. See [`prepare`](#prepare).                               |
+| `dependencies` | array                   | no       | Dependencies available to the `prepare` script. Same forms as a [package's](packages.md#dependencies).        |
+| `env`          | map of string to string | no       | Environment variables for the `prepare` script.                                                               |
 
 `name` and `base` may also be given positionally: the first string in the table becomes the name and
 the first table becomes the base. The example above uses that shorthand for `base`, and both forms
@@ -43,7 +43,7 @@ can be mixed freely.
 
 ## Source bases
 
-### `Archive(url, checksum, kind?)`
+### `Archive(url, checksum)`
 
 Downloads an archive and verifies it against a SHA-256 checksum before unpacking.
 
@@ -54,9 +54,8 @@ Archive(
 )
 ```
 
-`kind` is `"tar"` or `"zip"` and is normally inferred from the URL: `.tar`, `.tar.*` and `.tgz` mean
-`tar`, `.zip` means `zip`. If the URL does not end in a recognizable extension the inference fails,
-and `kind` must be given explicitly.
+The archive is unpacked with `bsdtar`, which detects the format from the file's contents. Tarballs
+with any common compression, zip files and the other formats `bsdtar` reads all work.
 
 The contents of the archive become the source directly. The wrapper directory archives usually
 contain, such as `nasm-3.02/`, are stripped away.

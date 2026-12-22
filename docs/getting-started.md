@@ -14,16 +14,13 @@ that all relative paths are resolved against. The main thing it declares is the 
 run in:
 
 ```toml title="chariot_project.toml"
-[global_environment]
-
 [rootfs]
 version = "debian/20260901T000000Z"
 hash = "7a9147a2fce8ac2bae29fcde0b822ce613ffc73b66acf080c70301f386afee81"
 ```
 
 The `version` names a manifest and the `hash` pins it, so the base filesystem your builds run in is
-always exactly the one you expect. `[global_environment]` must be present but can stay empty. Its
-keys, like every other key, are optional and documented in
+always exactly the one you expect. Every other key is optional and documented in
 [Project Config](reference/project-config.md).
 
 ## 2. Declare something to build

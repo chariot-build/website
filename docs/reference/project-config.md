@@ -43,6 +43,9 @@ hash = "7a9147a2fce8ac2bae29fcde0b822ce613ffc73b66acf080c70301f386afee81"
 | `rootfs.hash`                              | string                  | required      | SHA-256 of the manifest. Chariot refuses to use a manifest that does not match.                           |
 | `rootfs.url`                               | string                  | CDN default   | Manifest URL template, must contain `@ARCH@` and `@VERSION@`. See [Root Filesystem](rootfs.md#manifests). |
 
+Only `[rootfs]` is required. `lua_path` and the whole `[global_environment]` table can be left out,
+in which case their keys take the defaults above.
+
 !!! warning
 
     Everything in `[global_environment]` and `[rootfs]` is part of every package's content hash. Changing any of
